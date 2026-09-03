@@ -28,12 +28,38 @@
     color: #888;
     margin-top: 0.5rem;
   }
+  video {
+    display: none;
+    max-width: 90vw;
+    max-height: 80vh;
+    border-radius: 8px;
+  }
 </style>
 </head>
 <body>
 <main>
-  <h1>Coming soon</h1>
-  <p>This page is under construction.</p>
+  <div id="placeholder">
+    <h1>Coming soon</h1>
+    <p>This page is under construction.</p>
+  </div>
+  <!-- videos/presentation.mp4 doesn't exist yet -- see videos/README.md.
+       Once that file is added and pushed, this starts playing it
+       automatically; no other change needed here. -->
+  <video id="video" controls>
+    <source src="videos/presentation.mp4" type="video/mp4">
+  </video>
 </main>
+<script>
+  var video = document.getElementById('video');
+  var placeholder = document.getElementById('placeholder');
+  video.addEventListener('loadedmetadata', function () {
+    placeholder.style.display = 'none';
+    video.style.display = 'block';
+  });
+  video.addEventListener('error', function () {
+    video.style.display = 'none';
+    placeholder.style.display = 'block';
+  });
+</script>
 </body>
 </html>
